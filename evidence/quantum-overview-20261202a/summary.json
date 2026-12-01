@@ -1,0 +1,23 @@
+{
+ "stamp": "quantum-overview-20261202a",
+ "takenAt": "2026-12-01T23:47:37.306Z",
+ "case": "inventory",
+ "depth": 0,
+ "breadth": {
+  "maxTargets": 2,
+  "maxFollows": 0
+ },
+ "render": true,
+ "targets": [
+  {
+   "name": "quantum-overview",
+   "status": 200,
+   "bytes": 20897
+  },
+  {
+   "name": "casmi-overview",
+   "status": 200,
+   "bytes": 20930
+  }
+ ]
+}
