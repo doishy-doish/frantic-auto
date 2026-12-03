@@ -1,0 +1,29 @@
+{
+ "name": "sitemap",
+ "origin": "https://search.brave.com",
+ "routes": [
+  {
+   "path": "/robots.txt",
+   "status": 200,
+   "locs": [],
+   "paths": [
+    "/search?conversation=",
+    "/search*&conversation=",
+    "/goggles/discover",
+    "/goggles/create",
+    "/goggles/profile",
+    "/maps",
+    "/search",
+    "/images",
+    "/news",
+    "/videos",
+    "/goggles",
+    "/api",
+    "/maps/search",
+    "/maps/place",
+    "/maps?bbox=",
+    "/maps?*&bbox="
+   ]
+  }
+ ]
+}

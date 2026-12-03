@@ -1,0 +1,52 @@
+{
+ "name": "b-spectus",
+ "url": "https://search.brave.com/search?q=SpecTUS+SiTGen+spectrum+SMILES+transformer+mass+spectrometry",
+ "renderError": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://search.brave.com/search?q=SpecTUS+SiTGen+spectrum+SMILES+transformer+mas",
+ "status": 200,
+ "ct": "text/html; charset=utf-8",
+ "bytes": 233539,
+ "textLen": 6628,
+ "head": "SpecTUS SiTGen spectrum SMILES transformer mass spectrometry - Brave Search Ask All Images News Videos Maps Goggles More AI-generated answer. Please verify critical facts. arXiv https:// arxiv.org › html › 2502.05114v1 SpecTUS: Spectral Translator for Unknown Structures annotation from EI-MS spectra February 7, 2025 - At its core, SpecTUS is a 354 million parameter encoder-decoder transformer model that takes encoded mass spectrum as input and directly generates molecular structure as a SMILES string . GitHub https:// github.com › hejjack › SpecTUS GitHub - hejjack/SpecTUS · GitHub SpecTUS is a transformer-based tool for reconstructing Gas Chromatography-Electron Ionization (GC-EI) mass spectra . Videos YouTube Mass Spectrometry Made EASY for Beginners! - YouTube October 15, 2025 05:06 YouTube Mass Spectrometry explained – how it works 03:53 YouTube MASS SPECTROMETRY EXPLAINED - YouTube August 29, 2022 19:58 YouTube A quick look at using the Spectronaut viewer for DIA projects - ... August 6, 2024 10:07 YouTube Analyzing your DIA Data using Spectronaut - YouTube September 11, 2023 13:44 YouTube Looking at some DIA Data using Spectronaut 17 - YouTube September 11, 2023 View all View…[trunc 6628]",
+ "links": [
+  {
+   "h": "https://hackerone.com/brave",
+   "t": "Report a security issue"
+  },
+  {
+   "h": "https://status.brave.app/",
+   "t": "Status"
+  },
+  {
+   "h": "https://brave.com/brave-rewards/?mtm_source=brave-search&amp;mtm_medium=searchfooter&amp;mtm_campaign=brave-search&amp;mtm_content=evergreen",
+   "t": "Brave Rewards"
+  },
+  {
+   "h": "https://brave.com/search/api/?mtm_source=brave-search&amp;mtm_medium=searchfooter&amp;mtm_campaign=brave-search&amp;mtm_content=evergreen",
+   "t": "Brave Search API"
+  },
+  {
+   "h": "https://brave.com/terms-of-use/",
+   "t": "Terms of Use"
+  }
+ ],
+ "nextData": null,
+ "hits": [
+  {
+   "k": "wallet",
+   "w": "sources Brave Search Premium Brave Search Help Transparency Report Report a security issue Status Products Brave Browser Brave Search Brave Wallet Brave Talk Brave Firewall + VPN Brave Playlist Brave News Brave Rewards Brave Search API Brave Ads Policies Privacy Policy Terms of Use"
+  },
+  {
+   "k": "reward",
+   "w": "rt a security issue Status Products Brave Browser Brave Search Brave Wallet Brave Talk Brave Firewall + VPN Brave Playlist Brave News Brave Rewards Brave Search API Brave Ads Policies Privacy Policy Terms of Use"
+  },
+  {
+   "k": "how it works",
+   "w": " spectra . Videos YouTube Mass Spectrometry Made EASY for Beginners! - YouTube October 15, 2025 05:06 YouTube Mass Spectrometry explained – how it works 03:53 YouTube MASS SPECTROMETRY EXPLAINED - YouTube August 29, 2022 19:58 YouTube A quick look at using the Spectronaut viewer for DIA projects - ... August 6, 2024 10"
+  },
+  {
+   "k": "terms",
+   "w": "rch Brave Wallet Brave Talk Brave Firewall + VPN Brave Playlist Brave News Brave Rewards Brave Search API Brave Ads Policies Privacy Policy Terms of Use"
+  }
+ ],
+ "depth": 0
+}

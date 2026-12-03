@@ -1,0 +1,48 @@
+{
+ "name": "b-entropy",
+ "url": "https://search.brave.com/search?q=%22spectral+entropy%22+mass+spectrometry+similarity",
+ "renderError": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://search.brave.com/search?q=%22spectral+entropy%22+mass+spectrometry+simil",
+ "status": 200,
+ "ct": "text/html; charset=utf-8",
+ "bytes": 188066,
+ "textLen": 5072,
+ "head": "\"spectral entropy\" mass spectrometry similarity - Brave Search Ask All Images News Videos Maps Goggles Query contains search operators Ignore operators More AI-generated answer. Please verify critical facts. GitHub https:// github.com › YuanyueLi › MSEntropy GitHub - YuanyueLi/MSEntropy: Spectral entropy for mass spectrometry data. · GitHub …entropy similarity (ref) This repository provides the source code for calculating spectral entropy and entropy similarity in multiple programming languages. Nature https:// nature.com › nature methods › articles › article Spectral entropy outperforms MS/MS dot product similarity for small-molecule compound identification | Nature Methods December 2, 2021 - This manuscript proposes the use of spectral entropy similarity as a measure of similarity for small-molecule mass spectra and the use of a… GitHub https:// github.com › metabolomics-us › MSEntropy GitHub - metabolomics-us/MSEntropy: Spectral entropy for mass spectrometry data. · GitHub The calculation of entropy similarity can be accelerated by using the Flash Entropy Search algorithm. Author: metabolomics-us GitHub https:// github.com › niekdejonge › MSEntropy GitHub - niekdejonge/MSEntropy…[trunc 5072]",
+ "links": [
+  {
+   "h": "https://hackerone.com/brave",
+   "t": "Report a security issue"
+  },
+  {
+   "h": "https://status.brave.app/",
+   "t": "Status"
+  },
+  {
+   "h": "https://brave.com/brave-rewards/?mtm_source=brave-search&amp;mtm_medium=searchfooter&amp;mtm_campaign=brave-search&amp;mtm_content=evergreen",
+   "t": "Brave Rewards"
+  },
+  {
+   "h": "https://brave.com/search/api/?mtm_source=brave-search&amp;mtm_medium=searchfooter&amp;mtm_campaign=brave-search&amp;mtm_content=evergreen",
+   "t": "Brave Search API"
+  },
+  {
+   "h": "https://brave.com/terms-of-use/",
+   "t": "Terms of Use"
+  }
+ ],
+ "nextData": null,
+ "hits": [
+  {
+   "k": "wallet",
+   "w": "sources Brave Search Premium Brave Search Help Transparency Report Report a security issue Status Products Brave Browser Brave Search Brave Wallet Brave Talk Brave Firewall + VPN Brave Playlist Brave News Brave Rewards Brave Search API Brave Ads Policies Privacy Policy Terms of Use"
+  },
+  {
+   "k": "reward",
+   "w": "rt a security issue Status Products Brave Browser Brave Search Brave Wallet Brave Talk Brave Firewall + VPN Brave Playlist Brave News Brave Rewards Brave Search API Brave Ads Policies Privacy Policy Terms of Use"
+  },
+  {
+   "k": "terms",
+   "w": "rch Brave Wallet Brave Talk Brave Firewall + VPN Brave Playlist Brave News Brave Rewards Brave Search API Brave Ads Policies Privacy Policy Terms of Use"
+  }
+ ],
+ "depth": 0
+}

@@ -1,0 +1,48 @@
+{
+ "name": "b-conformal",
+ "url": "https://search.brave.com/search?q=conformal+prediction+molecular+retrieval+mass+spectra",
+ "renderError": "TimeoutError: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://search.brave.com/search?q=conformal+prediction+molecular+retrieval+mass+",
+ "status": 200,
+ "ct": "text/html; charset=utf-8",
+ "bytes": 224373,
+ "textLen": 7006,
+ "head": "conformal prediction molecular retrieval mass spectra - Brave Search Ask All Images News Videos Maps Goggles More AI-generated answer. Please verify critical facts. ACS Publications https:// pubs.acs.org › doi › abs › 10.1021 › acs.jcim.6c00727 Reliable Molecular Retrieval from Mass Spectra Using Conformal Prediction | Journal of Chemical Information and Modeling In this work, we apply conformal prediction to candidate-based molecular retrieval to construct spectrum-specific prediction sets that contain the true… bioRxiv https:// biorxiv.org › content › 10.64898 › 2026.03.12.711424v1.full.pdf pdf Reliable Molecular Retrieval from Mass Spectra using Conformal Prediction March 16, 2026 - We evaluate marginal and conditional conformal pre- diction across three experimental scenarios representing in-distribution, partially shifted, and fully out- of-distribution settings on the… Videos 07:12 YouTube predicting likely fragments in a mass spectrum 28:49 YouTube Predict and Identify MS Fragments with Software (Webinar and Demo) ... October 5, 2021 02:35 YouTube Mnova MSChrom: predicting the MS spectrum for a proposed compound ... August 29, 2014 9.31K 09:57 YouTube Solving Mass Spectrosco…[trunc 7006]",
+ "links": [
+  {
+   "h": "https://hackerone.com/brave",
+   "t": "Report a security issue"
+  },
+  {
+   "h": "https://status.brave.app/",
+   "t": "Status"
+  },
+  {
+   "h": "https://brave.com/brave-rewards/?mtm_source=brave-search&amp;mtm_medium=searchfooter&amp;mtm_campaign=brave-search&amp;mtm_content=evergreen",
+   "t": "Brave Rewards"
+  },
+  {
+   "h": "https://brave.com/search/api/?mtm_source=brave-search&amp;mtm_medium=searchfooter&amp;mtm_campaign=brave-search&amp;mtm_content=evergreen",
+   "t": "Brave Search API"
+  },
+  {
+   "h": "https://brave.com/terms-of-use/",
+   "t": "Terms of Use"
+  }
+ ],
+ "nextData": null,
+ "hits": [
+  {
+   "k": "wallet",
+   "w": "sources Brave Search Premium Brave Search Help Transparency Report Report a security issue Status Products Brave Browser Brave Search Brave Wallet Brave Talk Brave Firewall + VPN Brave Playlist Brave News Brave Rewards Brave Search API Brave Ads Policies Privacy Policy Terms of Use"
+  },
+  {
+   "k": "reward",
+   "w": "rt a security issue Status Products Brave Browser Brave Search Brave Wallet Brave Talk Brave Firewall + VPN Brave Playlist Brave News Brave Rewards Brave Search API Brave Ads Policies Privacy Policy Terms of Use"
+  },
+  {
+   "k": "terms",
+   "w": "rch Brave Wallet Brave Talk Brave Firewall + VPN Brave Playlist Brave News Brave Rewards Brave Search API Brave Ads Policies Privacy Policy Terms of Use"
+  }
+ ],
+ "depth": 0
+}

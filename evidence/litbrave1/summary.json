@@ -1,0 +1,38 @@
+{
+ "stamp": "litbrave1",
+ "takenAt": "2026-12-03T17:30:35.557Z",
+ "case": "discover",
+ "depth": 0,
+ "breadth": {
+  "maxTargets": 4,
+  "maxFollows": 0
+ },
+ "render": true,
+ "targets": [
+  {
+   "name": "b-entropy",
+   "status": 200,
+   "bytes": 188066
+  },
+  {
+   "name": "b-spectus",
+   "status": 200,
+   "bytes": 233539
+  },
+  {
+   "name": "b-conformal",
+   "status": 200,
+   "bytes": 224373
+  },
+  {
+   "name": "b-tree",
+   "status": 429,
+   "bytes": 82789
+  },
+  {
+   "name": "sitemap",
+   "status": "?",
+   "bytes": 0
+  }
+ ]
+}
