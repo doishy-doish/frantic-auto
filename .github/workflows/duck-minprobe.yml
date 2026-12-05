@@ -1,0 +1,37 @@
+name: duck-minprobe (minimal plain-HTTP chat probe, no browser)
+on:
+  workflow_dispatch:
+    inputs:
+      stamp:
+        required: false
+        default: 'minprobe1'
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          STAMP="${{ inputs.stamp }}"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
+          mkdir -p evidence/$STAMP
+          curl -sS -m 30 -c /tmp/jar -A "$UA" -o /tmp/home.html -w "home QB=%{http_code} QZ=%{size_download}
+" https://duck.ai/ || echo HOME-FAIL
+          curl -sS -m 30 -b /tmp/jar -c /tmp/jar -D /tmp/st.h -A "$UA" -H "x-vqd-accept: 1" -o /tmp/status.json https://duck.ai/duckchat/v1/status || echo STATUS-FAIL
+          echo "--- status headers:"; grep -iE "^(HTTP|x-vqd|server:|content-type)" /tmp/st.h || true
+          curl -sS -m 30 -b /tmp/jar -A "$UA" -o /tmp/models.json https://duck.ai/duckchat/v1/models || echo MODELS-FAIL
+          MID=$(python3 -c "import json; d=json.load(open('/tmp/models.json')); ms=d.get('models',[]); print(ms[0]['id'] if ms else 'gpt-5.4-mini')" 2>/dev/null || MID=gpt-5.4-mini)
+          echo "model=$MID"
+          VQD=$(grep -ii '^x-vqd-4:' /tmp/st.h | tr -d '\r' | awk '{print $2}')
+          echo "vqd4=${VQD:-(none)}"
+          SIG=$(python3 -c "import base64,time,json;print(base64.b64encode(json.dumps({'start':int(time.time()*1000),'events':[],'end':0}).encode()).decode())")
+          HDR_VQD=""; if [ -n "$VQD" ]; then HDR_VQD="-H x-vqd-4: $VQD"; fi
+          curl -sS -m 60 -b /tmp/jar -A "$UA" -o /tmp/chat.sse -D /tmp/chat.h $HDR_VQD https://duck.ai/duckchat/v1/chat -H "Content-Type: application/json" -H "accept: text/event-stream" -H "x-fe-version: dev-hash" -H "x-fe-signals: $SIG" -H "X-Vqd-Hash-1: initial" --data "{\"model\":\"$MID\",\"messages\":[{\"role\":\"user\",\"content\":\"reply with exactly: PONG\"}]}" ; echo "chat rc=$?"
+          { echo "=== model=$MID vqd4=${VQD:-(none)}"; echo "--- status.h:"; cat /tmp/st.h 2>/dev/null; echo "--- status.json:"; head -c 500 /tmp/status.json 2>/dev/null; echo; echo "--- chat.h:"; cat /tmp/chat.h 2>/dev/null; echo "--- chat.sse:"; head -c 2000 /tmp/chat.sse 2>/dev/null; } > evidence/$STAMP/minprobe.txt
+          wc -c evidence/$STAMP/minprobe.txt
+          git config user.name minprobe; git config user.email min@users.noreply.github.com
+          git add evidence/$STAMP/minprobe.txt
+          git commit -m "minprobe $STAMP" || true
+          for i in 1 2 3; do git pull --rebase origin main >/dev/null 2>&1; git push && break || sleep 10; done
