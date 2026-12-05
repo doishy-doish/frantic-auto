@@ -1,0 +1,5 @@
+=== q=what is the cosine rule for dot products
+--- tok:
+NO-TOKEN
+--- jar:
+ 
