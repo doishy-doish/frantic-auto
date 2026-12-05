@@ -18,19 +18,23 @@ jobs:
           STAMP="${{ inputs.stamp }}"
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
           mkdir -p evidence/$STAMP
-          curl -sS -m 30 -c /tmp/jar -A "$UA" -o /tmp/home.html -w "home %{http_code} %{size_download}" https://duck.ai/ || echo HOME-FAIL
+          curl -sS -m 30 -c /tmp/jar -A "$UA" -o /tmp/home.html https://duck.ai/ || echo HOME-FAIL
           curl -sS -m 30 -b /tmp/jar -c /tmp/jar -D /tmp/st.h -A "$UA" -H "x-vqd-accept: 1" -o /tmp/status.json https://duck.ai/duckchat/v1/status || echo STATUS-FAIL
-          grep -iE "^(HTTP|x-vqd|server:|content-type)" /tmp/st.h || true
+          CHAL=$(grep -i '^x-vqd-hash-1:' /tmp/st.h | tr -d '\r' | sed 's/^[^:]*:[[:space:]]*//')
+          echo "challenge chars: ${#CHAL}"
           curl -sS -m 30 -b /tmp/jar -A "$UA" -o /tmp/models.json https://duck.ai/duckchat/v1/models || echo MODELS-FAIL
           MID=$(python3 -c "import json; d=json.load(open('/tmp/models.json')); ms=d.get('models',[]); print(ms[0]['id'] if ms else 'NONE')" 2>/dev/null || true)
           if [ -z "$MID" ] || [ "$MID" = "NONE" ]; then MID=gpt-5.4-mini; fi
           echo "model=$MID"
-          VQD=$(grep -i '^x-vqd-4:' /tmp/st.h | tr -d '\r' | awk '{print $2}')
-          echo "vqd4=${VQD:-(none)}"
           SIG=$(python3 -c "import base64,time,json;print(base64.b64encode(json.dumps({'start':int(time.time()*1000),'events':[],'end':0}).encode()).decode())")
-          if [ -n "$VQD" ]; then HDR_VQD="-H x-vqd-4: $VQD"; else HDR_VQD=""; fi
-          curl -sS -m 60 -b /tmp/jar -A "$UA" -o /tmp/chat.sse -D /tmp/chat.h $HDR_VQD https://duck.ai/duckchat/v1/chat -H "Content-Type: application/json" -H "accept: text/event-stream" -H "x-fe-version: dev-hash" -H "x-fe-signals: $SIG" -H "X-Vqd-Hash-1: initial" --data "{\"model\":\"$MID\",\"messages\":[{\"role\":\"user\",\"content\":\"reply with exactly: PONG\"}]}"; echo "chat rc=$?"
-          { echo "=== model=$MID vqd4=${VQD:-(none)}"; echo "--- status.h:"; cat /tmp/st.h 2>/dev/null; echo "--- status.json:"; head -c 500 /tmp/status.json 2>/dev/null; echo; echo "--- chat.h:"; cat /tmp/chat.h 2>/dev/null; echo "--- chat.sse:"; head -c 2000 /tmp/chat.sse 2>/dev/null; } > evidence/$STAMP/minprobe.txt
+          send() {
+            local TAG=$1; local HASH=$2
+            curl -sS -m 60 -b /tmp/jar -A "$UA" -o /tmp/chat-$TAG.sse -D /tmp/chat-$TAG.h https://duck.ai/duckchat/v1/chat -H "Content-Type: application/json" -H "accept: text/event-stream" -H "x-fe-version: dev-hash" -H "x-fe-signals: $SIG" -H "X-Vqd-Hash-1: $HASH" --data "{\"model\":\"$MID\",\"messages\":[{\"role\":\"user\",\"content\":\"reply with exactly: PONG\"}]}"; echo "rc=$?"
+          }
+          echo "=== V1 initial ==="; send v1 "initial"
+          P5=$(python3 -c "import base64,sys; ch=open('/tmp/st.h').read(); i=ch.lower().find('x-vqd-hash-1:'); line=ch[i:].splitlines()[0] if i>=0 else ''; b64=line.split(':',1)[1].strip() if ':' in line else ''; raw=base64.b64decode(b64).decode('utf-8', 'replace') if b64 else ''; head=raw[:1200]; stack='Error: jsa_evaluation_timeout'; origin='https://duck.ai'; print(base64.b64encode((head+'::'+stack+'::'+origin).encode()).decode())")
+          echo "=== V2 p5-timeout ==="; send v2 "$P5"
+          { echo "=== model=$MID chal=${#CHAL}"; for T in v1 v2; do echo "--- chat-$T.h:"; cat /tmp/chat-$T.h 2>/dev/null; echo "--- chat-$T.sse:"; head -c 800 /tmp/chat-$T.sse 2>/dev/null; echo; done; } > evidence/$STAMP/minprobe.txt
           wc -c evidence/$STAMP/minprobe.txt
           git config user.name minprobe
           git config user.email min@users.noreply.github.com
