@@ -1,0 +1,39 @@
+=== model=gpt-6.1-terra chal=6456
+--- chat-v1.h:
+HTTP/2 418 
+server: nginx
+date: Sat, 05 Dec 2026 19:33:09 GMT
+content-type: application/json; charset=utf-8
+content-length: 75
+etag: W/"4b-6VoCRsRIO+jYWqb+GVETDg++6rk"
+strict-transport-security: max-age=0
+permissions-policy: interest-cohort=()
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1;mode=block
+x-content-type-options: nosniff
+referrer-policy: origin
+expect-ct: max-age=0
+nel: {"report_to":"nel","max_age":86400,"failure_fraction":0.01}
+report-to: {"group":"nel","max_age":86400,"endpoints":[{"url":"https://euw.nel.duckduckgo.com/v1/report?region=usw","priority":1,"weight":50},{"url":"https://ase.nel.duckduckgo.com/v1/report?region=usw","priority":1,"weight":50},{"url":"https://use.nel.duckduckgo.com/v1/report?region=usw","priority":2}]}
+
+--- chat-v1.sse:
+{"action":"error","status":418,"type":"ERR_BN_LIMIT","overrideCode":"9fb9"}
+--- chat-v2.h:
+HTTP/2 418 
+server: nginx
+date: Sat, 05 Dec 2026 19:33:09 GMT
+content-type: application/json; charset=utf-8
+content-length: 75
+etag: W/"4b-6VoCRsRIO+jYWqb+GVETDg++6rk"
+strict-transport-security: max-age=0
+permissions-policy: interest-cohort=()
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1;mode=block
+x-content-type-options: nosniff
+referrer-policy: origin
+expect-ct: max-age=0
+nel: {"report_to":"nel","max_age":86400,"failure_fraction":0.01}
+report-to: {"group":"nel","max_age":86400,"endpoints":[{"url":"https://euw.nel.duckduckgo.com/v1/report?region=usw","priority":1,"weight":50},{"url":"https://ase.nel.duckduckgo.com/v1/report?region=usw","priority":1,"weight":50},{"url":"https://use.nel.duckduckgo.com/v1/report?region=usw","priority":2}]}
+
+--- chat-v2.sse:
+{"action":"error","status":418,"type":"ERR_BN_LIMIT","overrideCode":"9fb9"}
