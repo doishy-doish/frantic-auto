@@ -1,0 +1,35 @@
+{
+ "name": "aimode",
+ "url": "https://www.google.com/search?udm=50&q=what+is+the+cosine+rule+for+dot+products",
+ "rendered": true,
+ "status": 200,
+ "ct": "rendered-dom",
+ "bytes": 6744,
+ "textLen": 1238,
+ "head": "https://www.google.com/search?udm=50&q=what+is+the+cosine+rule+for+dot+products&sei=bGMUa_jUAeuLruEP4-XNyQE In order to continue, please enable javascript on your web browser. About this page Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. Why did this happen? This page appears when Google automatically detects requests coming from your computer network which appear to be in violation of the Terms of Service . The block will expire shortly after those requests stop. In the meantime, solving the above CAPTCHA will let you continue to use our services. This traffic may have been sent by malicious software, a browser plug-in, or a script that sends automated requests. If you share your network connection, ask your administrator for help — a different computer using the same IP address may be responsible. Learn more Sometimes you may be asked to solve the CAPTCHA if you are using advanced terms that robots are known to use, or sending requests very quickly. IP address: 52.173.124.201 Time: 2026-12-05T19:18:04Z URL: https://www.google.com/search?udm=50&q=what+is+the+cosine+rule+for+do…[trunc 1238]",
+ "links": [
+  {
+   "h": "//www.google.com/policies/terms/",
+   "t": "Terms of Service"
+  },
+  {
+   "h": "//support.google.com/websearch/answer/86640",
+   "t": "Learn more"
+  }
+ ],
+ "nextData": null,
+ "hits": [
+  {
+   "k": "terms",
+   "w": "ppen? This page appears when Google automatically detects requests coming from your computer network which appear to be in violation of the Terms of Service . The block will expire shortly after those requests stop. In the meantime, solving the above CAPTCHA will let you continue to use our services. This traffic may h"
+  },
+  {
+   "k": "terms",
+   "w": "computer using the same IP address may be responsible. Learn more Sometimes you may be asked to solve the CAPTCHA if you are using advanced terms that robots are known to use, or sending requests very quickly. IP address: 52.173.124.201 Time: 2026-12-05T19:18:04Z URL: https://www.google.com/search?udm=50&q=what+is+the+"
+  }
+ ],
+ "apiCalls": [
+  "https://www.gstatic.com/recaptcha/api2/logo_48.png"
+ ],
+ "depth": 0
+}

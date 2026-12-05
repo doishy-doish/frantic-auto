@@ -1,0 +1,18 @@
+{
+ "stamp": "aimode-probe1",
+ "takenAt": "2026-12-05T19:18:08.990Z",
+ "case": "default",
+ "depth": 0,
+ "breadth": {
+  "maxTargets": 1,
+  "maxFollows": 0
+ },
+ "render": true,
+ "targets": [
+  {
+   "name": "aimode",
+   "status": 200,
+   "bytes": 6744
+  }
+ ]
+}
