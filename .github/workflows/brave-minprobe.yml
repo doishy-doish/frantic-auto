@@ -1,0 +1,44 @@
+name: brave-minprobe (ask token via cookie jar, plain HTTP)
+"on":
+  workflow_dispatch:
+    inputs:
+      stamp:
+        required: false
+        default: 'bprobe1'
+      q:
+        required: false
+        default: 'what is the cosine rule for dot products'
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: brave ask token probe
+        run: |
+          STAMP="${{ inputs.stamp }}"
+          Q="${{ inputs.q }}"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
+          mkdir -p evidence/$STAMP
+          ENC_Q=$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$Q")
+          curl -sS -m 30 -c /tmp/jar -A "$UA" -o /tmp/ask1.html -w "ask1 %{http_code} %{size_download}" "https://search.brave.com/ask?q=$ENC_Q" || echo ASK1-FAIL
+          echo; grep -o 'token:[a-z ]*void 0\|token:{[^}]*}}' /tmp/ask1.html | head -c 300; echo
+          curl -sS -m 30 -b /tmp/jar -c /tmp/jar -A "$UA" -o /tmp/ask2.html -w "ask2 %{http_code} %{size_download}" "https://search.brave.com/ask?q=$ENC_Q" || echo ASK2-FAIL
+          echo; grep -o '"token":[^,]*\|token:void 0\|token:{[^}]*}}' /tmp/ask2.html | head -c 500; echo
+          python3 - > /tmp/tok.json <<'PYEOF'
+          import re
+          html = open('/tmp/ask2.html', encoding='utf-8', errors='replace').read()
+          m = re.search(r'token:\{q:"([^"]+)",nonce:"([^"]+)",sig:"([^"]+)"', html)
+          if not m: m = re.search(r'token:\s*\{q:(.*?nonce:.*?sig:.*?)\}', html)
+          print(m.group(0)[:300] if m else 'NO-TOKEN')
+          PYEOF
+          cat /tmp/tok.json
+          { echo "=== q=$Q"; echo "--- tok:"; cat /tmp/tok.json; echo "--- jar:"; grep -v '^#' /tmp/jar 2>/dev/null | awk '{print $6" "$7}' | head -20; } > evidence/$STAMP/minprobe.txt
+          wc -c evidence/$STAMP/minprobe.txt
+          git config user.name minprobe
+          git config user.email min@users.noreply.github.com
+          git add evidence/$STAMP/minprobe.txt
+          git commit -m "minprobe $STAMP" || true
+          for i in 1 2 3; do git pull --rebase origin main >/dev/null 2>&1; git push && break || sleep 10; done
